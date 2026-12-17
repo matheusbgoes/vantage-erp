@@ -1,5 +1,30 @@
 # Vantage ERP
 
+[![CI](https://github.com/matheusbgoes/vantage-erp/actions/workflows/ci.yml/badge.svg)](https://github.com/matheusbgoes/vantage-erp/actions/workflows/ci.yml)
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    U[Browser / User] --> FE[React + Vite Frontend :3000 / :5173]
+    FE -->|/api REST| BE[Java 21 + Spring Boot Backend :8080]
+    BE -->|dev profile| H2[(H2 In-Memory DB)]
+    BE -->|prod profile| PG[(PostgreSQL / Supabase)]
+```
+
+## Docker Compose Setup
+
+Run the full containerized stack (Frontend + Backend) with Docker Compose:
+
+```bash
+cp backend/erp/.env.example backend/erp/.env
+docker compose up --build
+```
+
+- **Frontend:** `http://localhost:3000`
+- **Backend API:** `http://localhost:8080`
+- Configure production database variables based on `backend/erp/.env.example`.
+
 Vantage ERP is a full stack inventory management platform built to feel like a real SaaS product: fast to run, easy to evaluate, and structured with production concerns in mind.
 
 It combines a Java 21 + Spring Boot 3.3 backend with a React + Vite frontend, delivering product management, inventory visibility, sales monitoring, validation, API error handling, and predictive stock insights through the Vantage AI module.
