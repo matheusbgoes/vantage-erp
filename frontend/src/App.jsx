@@ -28,7 +28,6 @@ function App() {
   const previousApiConnectionLost = useRef(false)
   const viteApiUrl = import.meta.env.VITE_API_URL
   const API_URL = viteApiUrl || '/api'
-  const isMissingEnv = !viteApiUrl && import.meta.env.PROD
 
   const [predictions, setPredictions] = useState({})
   const [forecastSummary, setForecastSummary] = useState([])
@@ -244,23 +243,6 @@ function App() {
     () => sales.filter((sale) => sale.status === 'PAID').length,
     [sales]
   )
-
-  if (isMissingEnv) {
-    return (
-      <div className="min-h-screen bg-red-50 text-gray-900 flex items-center justify-center px-4 py-8">
-        <div className="max-w-2xl rounded-3xl border border-red-200 bg-white p-8 shadow-lg">
-          <h1 className="text-2xl font-bold text-red-700">Erro de configuração do ambiente</h1>
-          <p className="mt-4 text-sm text-gray-600">
-            A variável <code className="rounded bg-gray-100 px-2 py-1">VITE_API_URL</code> não está definida.
-            Configure o endpoint do backend no Vercel e redeploy a aplicação.
-          </p>
-          <p className="mt-4 text-sm text-gray-500">
-            Dica: no painel Vercel, adicione <code>VITE_API_URL</code> nas Environment Variables apontando para seu backend Render.
-          </p>
-        </div>
-      </div>
-    )
-  }
 
   const openCreateModal = () => {
     setModalMode('create')
@@ -666,7 +648,7 @@ function App() {
                 <div className="rounded-xl border border-gray-200 bg-white shadow-elegant overflow-hidden">
                   <div className="border-b border-gray-200 px-6 py-5">
                     <h3 className="text-lg font-bold text-gray-900">Últimas movimentações</h3>
-                    <p className="mt-1 text-sm text-gray-500">Dados carregados de /api/inventory via proxy do Vite</p>
+                    <p className="mt-1 text-sm text-gray-500">Movimentações carregadas da API (/api/inventory)</p>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm text-gray-700">
@@ -726,7 +708,7 @@ function App() {
                 <div className="rounded-xl border border-gray-200 bg-white shadow-elegant overflow-hidden">
                   <div className="border-b border-gray-200 px-6 py-5">
                     <h3 className="text-lg font-bold text-gray-900">Histórico de vendas</h3>
-                    <p className="mt-1 text-sm text-gray-500">Dados carregados de /api/sales via proxy do Vite</p>
+                    <p className="mt-1 text-sm text-gray-500">Vendas carregadas da API (/api/sales)</p>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm text-gray-700">
