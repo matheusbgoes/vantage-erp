@@ -482,7 +482,7 @@ function App() {
               </div>
               <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-elegant hover:shadow-lg transition">
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Valor total</p>
-                <p className="mt-4 text-4xl font-bold bg-gradient-to-r from-teal-600 to-blue-600 bg-clip-text text-transparent">{formatCurrency(totalValue)}</p>
+                <p className="mt-4 text-2xl font-bold tracking-tight bg-gradient-to-r from-teal-600 to-blue-600 bg-clip-text text-transparent">{formatCurrency(totalValue)}</p>
               </div>
               <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-elegant hover:shadow-lg transition">
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Unidades em estoque</p>
@@ -697,7 +697,7 @@ function App() {
                   </div>
                   <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-elegant">
                     <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Faturamento</p>
-                    <p className="mt-4 text-4xl font-bold bg-gradient-to-r from-teal-600 to-blue-600 bg-clip-text text-transparent">{formatCurrency(salesTotal)}</p>
+                    <p className="mt-4 text-2xl xl:text-3xl font-bold tracking-tight bg-gradient-to-r from-teal-600 to-blue-600 bg-clip-text text-transparent">{formatCurrency(salesTotal)}</p>
                   </div>
                   <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-elegant">
                     <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Pagos</p>
