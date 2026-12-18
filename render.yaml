@@ -8,4 +8,8 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: dev
+      - key: SPRING_H2_CONSOLE_ENABLED
+        value: "false"
+      - key: FRONTEND_URL
+        value: https://vantage-erp-backend.onrender.com
     healthCheckPath: /api/products
